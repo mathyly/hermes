@@ -1,10 +1,13 @@
 # Master plan
 
-## Phase 0 — Discovery and decision rules
-- Interview pilot dossier manager using QUESTIONNAIRE.md; map current workflow, portfolio ownership, fixed and flexible delegation, fiscal deadlines, document chasing, review stages and exceptions.
-- Build a jointly approved decision tree / rule matrix with hard constraints, dynamic urgency and soft preferences. Work through real-world scenarios without publishing confidential details.
-- Confirm exact source software/version/modules, permissions, export/API capability and fields. Validate authority, confidentiality, GDPR obligations and retention with the office.
-- Gate: agreed workflow map, data inventory, explicit unresolved assumptions and measurable pilot goals.
+## Phase 0 — Discovery, historical data analysis and decision rules
+- [ ] Confirm exact source software/version/modules, permissions, export/API capability and fields. Validate authority, confidentiality, GDPR obligations and retention with the office.
+- [ ] Obtain an authorized, minimized historical export in a private environment (target 24 months if available). Apply the profiling criteria in Phase 3. Never store real client or employee data in this public repository.
+- [ ] Analyze historical time registrations, recurring work, dossier/activity durations, workload distribution, seasonal peaks, delays and possible bottlenecks. Separate verified findings from hypotheses; do not infer completion or causes from missing time registrations alone.
+- [ ] **Only after the historical analysis is complete:** prepare a comprehensive Word (.docx) interview questionnaire for the pilot dossier manager. Use QUESTIONNAIRE.md only as a preliminary question bank. Base questions on observed patterns, anomalies and unresolved decisions; include multiple-choice options, 'not applicable / don't know', and room for explanation. Use anonymized examples and keep the document private if it contains office-specific findings.
+- [ ] Interview the pilot dossier manager using that data-informed questionnaire; map current workflow, portfolio ownership, fixed and flexible delegation, fiscal deadlines, document chasing, review stages and exceptions. Focus on why patterns occur and which decisions the system should make, rather than asking for facts already established by the data.
+- [ ] Translate the validated answers into a jointly approved decision tree / rule matrix with hard constraints, dynamic urgency and soft preferences. Work through real-world scenarios without publishing confidential details.
+- Gate: historical analysis completed and documented, tailored Word questionnaire completed and reviewed, agreed workflow map, data inventory, explicit unresolved assumptions and measurable pilot goals. Do not treat the preliminary questionnaire as final or proceed to implementation of decision rules before validation.
 
 ## Phase 1 — Competitive research and component reuse (before implementation)
 - Test available trials/demos of Dayshape, Motion, Canopy, AdminPulse and optionally Karbon. Use fictional data only. Capture permitted screenshots and document user journeys, layout, interactions, warnings, prioritization, delegation and planning views.
@@ -19,8 +22,8 @@
 - Validate interaction with pilot before real integration; define universal data model and stable connector interface alongside prototype.
 - Gate: pilot can identify the next action quickly without planning manually; UX accepted.
 
-## Phase 3 — Data and ingestion
-- Obtain approved, minimized historical export; target 24 months if available (two annual cycles). Include date, duration, pseudonymous client/dossier, activity, employee role and period where present. Profile missing values, duplicates, inconsistent labels, late updates and historical changes.
+## Phase 3 — Production data and ingestion
+- Reuse the approved, minimized historical export obtained during Phase 0; extend it if necessary (target 24 months if available, two annual cycles). Include date, duration, pseudonymous client/dossier, activity, employee role and period where present. Profile missing values, duplicates, inconsistent labels, late updates and historical changes.
 - Prefer authorized read-only API, with incremental sync, reconciliation, idempotency and source provenance. Keep manual CSV/Excel import fallback and separate connector mapping.
 - Confirm availability of task status, dependencies, planned deadlines, assigned staff and capacity. Do not infer missing permissions or unavailable hours.
 - Gate: data quality report, verified source-to-model mapping and secure private environment. No real data in this public repo.
